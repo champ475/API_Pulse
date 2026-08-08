@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Pulse — Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/style.css" />
+</head>
+<body>
+
+  <section id="login-screen">
+    <form class="login-card" id="login-form">
+      <h1>API Pulse</h1>
+      <p>Sign in with an admin account to view analytics.</p>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="primary">Sign in</button>
+      <div id="login-error"></div>
+    </form>
+  </section>
+
+  <section id="dashboard-screen" class="hidden">
+    <div class="topbar">
+      <div>
+        <h1>API Pulse</h1>
+        <div class="sub" id="range-label">Last 24 hours</div>
+      </div>
+      <div class="topbar-right">
+        <div class="range-picker" id="range-picker">
+          <button data-range="1h">1h</button>
+          <button data-range="24h" class="active">24h</button>
+          <button data-range="7d">7d</button>
+          <button data-range="30d">30d</button>
+        </div>
+        <button class="ghost" id="refresh-btn">Refresh</button>
+        <button class="ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <div class="label">Total Requests</div>
+        <div class="value" id="stat-total">—</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Avg Response Time</div>
+        <div class="value" id="stat-avg">—</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Error Rate</div>
+        <div class="value" id="stat-error-rate">—</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Error Count</div>
+        <div class="value" id="stat-error-count">—</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="panel">
+        <h2>Traffic Timeline</h2>
+        <div class="panel-sub">Requests over time</div>
+        <div id="chart-timeline"></div>
+      </div>
+
+      <div class="panel half">
+        <h2>Status Code Distribution</h2>
+        <div class="panel-sub">Responses grouped by status code</div>
+        <div id="chart-status"></div>
+      </div>
+
+      <div class="panel half">
+        <h2>Most Active Users</h2>
+        <div class="panel-sub">By request count</div>
+        <div id="chart-users"></div>
+      </div>
+
+      <div class="panel half">
+        <h2>Most Used Endpoints</h2>
+        <div class="panel-sub">By request count</div>
+        <div id="chart-top-endpoints"></div>
+      </div>
+
+      <div class="panel half">
+        <h2>Slowest Endpoints</h2>
+        <div class="panel-sub">By average response time</div>
+        <div id="chart-slow-endpoints"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

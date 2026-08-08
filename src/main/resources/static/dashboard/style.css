@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-page: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --gridline: #e1e0d9;
+  --baseline: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-page: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --gridline: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --status-good: #0ca30c;
+    --status-warning: #fab219;
+    --status-serious: #ec835a;
+    --status-critical: #e66767;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.hidden { display: none !important; }
+
+/* ---- Login ---- */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-card h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.login-card p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.field { margin-bottom: 14px; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--baseline);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.field input:focus { outline: 2px solid var(--series-1); outline-offset: 1px; }
+
+button.primary {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--series-1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary:hover { filter: brightness(1.05); }
+
+#login-error {
+  color: var(--status-critical);
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 16px;
+}
+
+/* ---- Dashboard shell ---- */
+#dashboard-screen { padding: 24px 32px 64px; max-width: 1200px; margin: 0 auto; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topbar h1 { font-size: 18px; margin: 0; }
+.topbar .sub { color: var(--text-secondary); font-size: 12px; }
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.range-picker { display: flex; gap: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
+
+.range-picker button {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.range-picker button.active { background: var(--series-1); color: #fff; }
+
+button.ghost {
+  border: 1px solid var(--baseline);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ---- Stat tiles ---- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-tile {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.stat-tile .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.stat-tile .value { font-size: 26px; font-weight: 600; font-variant-numeric: proportional-nums; }
+.stat-tile .value.critical { color: var(--status-critical); }
+.stat-tile .value.good { color: var(--status-good); }
+
+/* ---- Chart panels ---- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  grid-column: span 2;
+}
+
+.panel.half { grid-column: span 1; }
+
+@media (max-width: 800px) {
+  .panel, .panel.half { grid-column: span 2; }
+}
+
+.panel h2 { font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+.panel .panel-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 14px; }
+
+.chart-empty { color: var(--text-muted); font-size: 12px; padding: 24px 0; text-align: center; }
+
+/* bar chart */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: relative; }
+.bar-row .bar-label {
+  width: 42%;
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-row .bar-track { flex: 1; background: var(--gridline); border-radius: 4px; height: 16px; position: relative; overflow: hidden; }
+.bar-row .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; min-width: 4px; }
+.bar-row .bar-value { width: 64px; text-align: right; font-size: 12px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+/* legend */
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11px; color: var(--text-secondary); }
+.legend .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+
+/* tooltip */
+.chart-tooltip {
+  position: absolute;
+  background: var(--text-primary);
+  color: var(--surface-1);
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-50%, -120%);
+  z-index: 10;
+}
+
+svg text { fill: var(--text-muted); font-size: 10px; }
+svg .axis-line { stroke: var(--baseline); stroke-width: 1; }
+svg .grid-line { stroke: var(--gridline); stroke-width: 1; }
+svg .line-path { fill: none; stroke: var(--series-1); stroke-width: 2; }
+svg .point { fill: var(--series-1); }
+
+.error-banner {
+  background: var(--status-critical);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
